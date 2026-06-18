@@ -1,0 +1,74 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# IDE / Editor
+.vscode/
+.idea/
+
+# Logs
+logs/
+*.log
+
+# Test / coverage / cache
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Build / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Alembic cache
+alembic/__pycache__/
+
+# Runtime temp
+*.pid
+*.out
+*.err
+tmp/
+temp/
+
+# Docker runtime data
+docker/docker/mysql/data/
+docker/docker/minio_data/
+docker/docker/redis_data/
+docker/redis_data/
+
+# MySQL generated files
+*.ibd
+*.sdi
+*.frm
+*.myd
+*.myi
+binlog.*
+ib_buffer_pool
+ibtmp1
+
+# SQLite
+*.sqlite
+*.sqlite3
+
+# Node
+node_modules/
