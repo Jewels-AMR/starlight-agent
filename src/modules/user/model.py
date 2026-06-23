@@ -1,6 +1,7 @@
 from sqlalchemy import String
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 from src.core.base_model import BaseModel
+from src.modules.role.model import user_roles
 from datetime import datetime
 
 
@@ -13,3 +14,7 @@ class User(BaseModel):
     hashed_password: Mapped[str] = mapped_column(String(255), comment="密码哈希")
     is_active: Mapped[bool] = mapped_column(default=True, comment="是否启用")
     last_login: Mapped[datetime | None] = mapped_column(default=None, nullable=True, comment="最后登录时间")
+    roles: Mapped[list["Role"]] = relationship(
+        secondary=user_roles,
+        lazy="selectin",
+    )

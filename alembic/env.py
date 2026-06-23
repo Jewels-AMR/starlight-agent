@@ -30,6 +30,9 @@ if config.config_file_name is not None:
 #每写一个orm模块就可以导入到模块中的Base类中
 # 例如：from src.modules.user.model import User
 import src.modules.user.model
+import src.modules.permission.model
+import src.modules.role.model
+
 from src.core.base_model import Base
 target_metadata = Base.metadata
 

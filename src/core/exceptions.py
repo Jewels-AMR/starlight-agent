@@ -2,6 +2,8 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from loguru import logger
 
+
+
 class BizException(Exception):
     """业务异常"""
     def __init__(self, code: int = 400, message: str = "业务异常"):

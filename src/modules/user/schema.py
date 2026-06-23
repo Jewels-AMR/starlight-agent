@@ -1,4 +1,6 @@
 from pydantic import BaseModel, EmailStr
+from src.modules.role.schema import RoleRead
+
 
 
 class UserCreate(BaseModel):
@@ -7,7 +9,7 @@ class UserCreate(BaseModel):
     password: str
 
 
-class UserRead(BaseModel):
+class UserRead(BaseModel): 
     id: int
     username: str
     email: str
@@ -15,3 +17,12 @@ class UserRead(BaseModel):
 
 # 配置模型从数据库字段映射，可以直接从orm模型读取数据
     model_config = {"from_attributes": True}
+class UserWithRolesRead(BaseModel):
+    id: int
+    username: str
+    email: str
+    is_active: bool
+    roles: list[RoleRead] = []     # 从 role 模块导入 RoleRead
+    model_config = {"from_attributes": True}
+class UserAssignRoles(BaseModel):
+    role_ids: list[int]
